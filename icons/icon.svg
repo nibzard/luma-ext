@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="128" height="128" rx="24" fill="url(#grad)"/>
+
+  <!-- Download/Export icon -->
+  <g transform="translate(32, 32)">
+    <!-- Document/Table -->
+    <rect x="8" y="4" width="48" height="56" rx="4" fill="white" opacity="0.9"/>
+    <line x1="16" y1="16" x2="48" y2="16" stroke="#667eea" stroke-width="2"/>
+    <line x1="16" y1="24" x2="48" y2="24" stroke="#667eea" stroke-width="2"/>
+    <line x1="16" y1="32" x2="48" y2="32" stroke="#667eea" stroke-width="2"/>
+    <line x1="16" y1="40" x2="40" y2="40" stroke="#667eea" stroke-width="2"/>
+
+    <!-- Arrow pointing down -->
+    <g transform="translate(20, 44)">
+      <line x1="12" y1="0" x2="12" y2="12" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <polyline points="6,8 12,14 18,8" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Extension Icons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    h1 { color: #667eea; }
+    canvas { border: 1px solid #ddd; margin: 10px; }
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .icon-container { margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <h1>Luma Extension Icon Generator</h1>
+  <p>Click the buttons below to download the PNG icons needed for the extension:</p>
+
+  <div class="icon-container">
+    <h3>Icon 16x16</h3>
+    <canvas id="canvas16" width="16" height="16"></canvas>
+    <button onclick="download('canvas16', 'icon16.png')">Download 16x16</button>
+  </div>
+
+  <div class="icon-container">
+    <h3>Icon 48x48</h3>
+    <canvas id="canvas48" width="48" height="48"></canvas>
+    <button onclick="download('canvas48', 'icon48.png')">Download 48x48</button>
+  </div>
+
+  <div class="icon-container">
+    <h3>Icon 128x128</h3>
+    <canvas id="canvas128" width="128" height="128"></canvas>
+    <button onclick="download('canvas128', 'icon128.png')">Download 128x128</button>
+  </div>
+
+  <script>
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+
+      // Create gradient background
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+
+      // Draw rounded rectangle background
+      const radius = size * 0.15;
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(size - radius, 0);
+      ctx.quadraticCurveTo(size, 0, size, radius);
+      ctx.lineTo(size, size - radius);
+      ctx.quadraticCurveTo(size, size, size - radius, size);
+      ctx.lineTo(radius, size);
+      ctx.quadraticCurveTo(0, size, 0, size - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw document/table icon
+      const iconSize = size * 0.5;
+      const iconX = size * 0.25;
+      const iconY = size * 0.2;
+
+      // White document
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.fillRect(iconX, iconY, iconSize, iconSize * 1.2);
+
+      // Lines representing CSV data
+      ctx.strokeStyle = '#667eea';
+      ctx.lineWidth = Math.max(1, size / 40);
+      const lineSpacing = iconSize / 5;
+      for (let i = 0; i < 4; i++) {
+        const y = iconY + iconSize * 0.2 + i * lineSpacing;
+        ctx.beginPath();
+        ctx.moveTo(iconX + iconSize * 0.15, y);
+        ctx.lineTo(iconX + iconSize * 0.85, y);
+        ctx.stroke();
+      }
+
+      // Download arrow
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = Math.max(2, size / 20);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const arrowX = size / 2;
+      const arrowY = size * 0.7;
+      const arrowLength = size * 0.15;
+
+      // Arrow shaft
+      ctx.beginPath();
+      ctx.moveTo(arrowX, arrowY - arrowLength);
+      ctx.lineTo(arrowX, arrowY);
+      ctx.stroke();
+
+      // Arrow head
+      ctx.beginPath();
+      ctx.moveTo(arrowX - arrowLength * 0.5, arrowY - arrowLength * 0.3);
+      ctx.lineTo(arrowX, arrowY);
+      ctx.lineTo(arrowX + arrowLength * 0.5, arrowY - arrowLength * 0.3);
+      ctx.stroke();
+    }
+
+    function download(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const url = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = url;
+      link.click();
+    }
+
+    // Draw all icons on load
+    window.onload = function() {
+      drawIcon(document.getElementById('canvas16'));
+      drawIcon(document.getElementById('canvas48'));
+      drawIcon(document.getElementById('canvas128'));
+    };
+  </script>
+</body>
+</html>

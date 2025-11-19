@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luma Event Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Luma Event Exporter</h1>
+    <p class="description">Export all participants from your Luma events to CSV</p>
+
+    <div id="status" class="status hidden"></div>
+
+    <div id="event-info" class="event-info hidden">
+      <span id="event-count">0</span> events found
+    </div>
+
+    <button id="export-btn" class="export-btn">
+      <span id="btn-text">Export All (Full Details)</span>
+      <span id="btn-loader" class="loader hidden"></span>
+    </button>
+
+    <button id="export-unique-btn" class="export-btn export-btn-secondary">
+      <span id="btn-unique-text">Export Unique Users</span>
+      <span id="btn-unique-loader" class="loader hidden"></span>
+    </button>
+
+    <div class="footer">
+      <small>Make sure you're logged in to luma.com</small>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
